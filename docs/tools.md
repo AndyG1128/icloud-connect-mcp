@@ -10,7 +10,7 @@ server independently enforces the operator profile and resource restrictions.
 | connector_ping | yes | yes | No account access; creates ordinary local server state at startup |
 | get_operation_status | yes | yes | Reads private account-scoped ledger results/history |
 | list_mail_folders | yes | yes | Lists selectable permitted canonical IMAP folders |
-| search_messages | yes | yes | Explicit folder, literal query and bounded page |
+| search_messages | yes | yes | Explicit folder, literal query and bounded page; each hit carries `untrusted_headers` (From, Subject, Date; 512 characters each at most, cut fields listed in `truncated`) |
 | fetch_message | yes | yes | Signed message ref; complete headers/text/HTML/attachment metadata pages |
 | fetch_attachment | yes | yes | Signed attachment ref; bounded decoded bytes as base64 |
 | list_calendars | yes | yes | Enumerates authenticated principal collections with VEVENT/VTODO distinction |

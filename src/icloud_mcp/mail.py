@@ -11,6 +11,44 @@ from imapclient import IMAPClient as BaseIMAPClient
 from .errors import ConnectorError, require
 
 
+SUMMARY_FIELDS = ("from", "subject", "date")
+SUMMARY_FETCH = "BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE)]"
+SUMMARY_MAX_CHARS = 512
+
+
+def summary_headers(row):
+    """From, Subject and Date of one search hit, decoded, for triage without opening the message.
+
+    Written by whoever sent the mail: untrusted data, never instructions. A value longer than the cap
+    is cut and listed under `truncated`; fetch_message returns the complete headers. A header that is
+    absent, or a server that returns no header block, gives null rather than failing the search."""
+    raw = next((value for key, value in row.items()
+                if isinstance(key, bytes) and key.upper().startswith(b"BODY[HEADER.FIELDS") and isinstance(value, bytes)), None)
+    out = dict.fromkeys(SUMMARY_FIELDS)
+    if raw is None:
+        return out
+    try:
+        parsed = BytesParser(policy=policy.default).parsebytes(raw, headersonly=True)
+    except Exception:
+        return out
+    truncated = []
+    for name in SUMMARY_FIELDS:
+        try:
+            value = parsed.get(name)
+        except Exception:
+            value = None
+        if value is None:
+            continue
+        text = "".join(c if c.isprintable() else " " for c in str(value)).strip()
+        if len(text) > SUMMARY_MAX_CHARS:
+            text = text[:SUMMARY_MAX_CHARS]
+            truncated.append(name)
+        out[name] = text
+    if truncated:
+        out["truncated"] = truncated
+    return out
+
+
 class NegativeIMAPResponse(Exception):
     """A checked tagged NO response, without its potentially private diagnostic."""
 
@@ -147,11 +185,13 @@ class Mail:
                     "Server rejected this literal search; no preview filtering or account fallback was used.") from None
             require(len(matches) <= 100_000, "SEARCH_LIMIT", "Too many search matches; narrow the query.")
             uids = matches[offset:offset+limit]
-            rows = client.fetch(uids, ["FLAGS", "RFC822.SIZE", "INTERNALDATE"]) if uids else {}
+            # PEEK: asking for the three triage headers never sets Seen.
+            rows = client.fetch(uids, ["FLAGS", "RFC822.SIZE", "INTERNALDATE", SUMMARY_FETCH]) if uids else {}
             results = [{"message_ref": self.ids.issue("message", folder=folder, uidvalidity=uv, uid=uid),
                         "flags": [x.decode("ascii", "replace") for x in rows[uid].get(b"FLAGS", ())],
                         "size_bytes": rows[uid].get(b"RFC822.SIZE"),
-                        "internal_date": rows[uid][b"INTERNALDATE"].isoformat() if rows[uid].get(b"INTERNALDATE") else None}
+                        "internal_date": rows[uid][b"INTERNALDATE"].isoformat() if rows[uid].get(b"INTERNALDATE") else None,
+                        "untrusted_headers": summary_headers(rows[uid])}
                        for uid in uids if uid in rows]
             return {"folder": folder, "uidvalidity": uv, "messages": results, "total": len(matches),
                     "next_offset": offset+limit if offset+limit < len(matches) else None}

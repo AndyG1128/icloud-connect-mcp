@@ -28,6 +28,7 @@ class FakeIMAP:
         self.calls = []; self.selected = None; self.readonly = True
         self.use_uid = True
         self.capabilities = {"MOVE", "UIDPLUS"}; self.mutate_on_peek = False
+        self.header_block_key = b"BODY[HEADER.FIELDS (FROM SUBJECT DATE)]"; self.omit_header_block = False
 
     def list_folders(self):
         self.calls.append(("list_folders",))
@@ -65,6 +66,13 @@ class FakeIMAP:
                 elif field == "BODY.PEEK[]":
                     if self.mutate_on_peek:self.flagsets[self.selected][uid].add(b"\\Seen")
                     row[b"BODY[]"]=self.boxes[self.selected][uid]
+                elif field.startswith("BODY.PEEK[HEADER.FIELDS"):
+                    if self.omit_header_block:continue
+                    from email.parser import BytesParser
+                    names=field[field.index("(")+1:field.index(")")].split()
+                    parsed=BytesParser().parsebytes(self.boxes[self.selected][uid],headersonly=True)
+                    block=b"".join(f"{k}: {v}\r\n".encode() for k,v in parsed.raw_items() if k.upper() in names)+b"\r\n"
+                    row[self.header_block_key]=block
                 else:assert field=="UID"
             out[uid]=row
         return out

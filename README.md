@@ -179,7 +179,8 @@ has been released. Passing the local SDK check is not a ChatGPT connectivity tes
 
 ## Behavior and limits
 
-Mail supports folder discovery, bounded literal ASCII/Unicode search, paginated
+Mail supports folder discovery, bounded literal ASCII/Unicode search whose hits
+carry the sender's From, Subject and Date for triage (untrusted, bounded), paginated
 complete headers/text/HTML and attachment metadata, bounded attachment bytes,
 send/reply, verified moves and read/unread flags. Outgoing attachments and
 SMTPUTF8 recipients are unsupported. Complete reads preserve flags with EXAMINE

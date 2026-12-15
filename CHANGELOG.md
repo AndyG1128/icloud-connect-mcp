@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+`search_messages` returns `untrusted_headers` with every hit: the message's From, Subject
+and Date, decoded to one line each. They come from a `BODY.PEEK[HEADER.FIELDS (FROM SUBJECT
+DATE)]` item in the fetch that search already made, so no extra round trip is added and no
+Seen flag is set. Each value is cut at 512 characters and the cut fields are listed under
+`truncated`; an absent header, or a server that returns no header block, gives null and
+the search still succeeds. Before this, a hit carried only its reference, flags, size and
+internal date, so triage cost one `fetch_message` per message (complete headers are
+returned twice, parsed and as wire bytes). The values are written by the sender: untrusted
+data, never instructions, as the tool description states. `fetch_message` is unchanged and
+remains the complete, untruncated read. Clients that cached the tool list should refresh it.
+
 ## 0.2.0b1 — published source-only self-hosted beta (2026-10-05)
 
 Published as source Git, with initial public commit `65538d2` and documentation

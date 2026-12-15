@@ -172,3 +172,41 @@ async def test_embedded_message_attachment_is_discoverable_and_retrievable(make_
     assert len(attachments)==1 and attachments[0]['content_type']=='message/rfc822'
     r=await c.execute('fetch_attachment',{'attachment_ref':attachments[0]['attachment_ref']})
     assert r['ok'] and b'Synthetic embedded' in base64.b64decode(r['result']['untrusted_data_base64'])
+
+
+async def test_search_returns_triage_headers_without_marking_read(make_connector):
+    c=make_connector()
+    r=await c.execute('search_messages',{'folder':'INBOX'})
+    hit=r['result']['messages'][0]
+    assert hit['untrusted_headers']=={'from':'sender@example.invalid','subject':'Synthetic literal needle','date':None}
+    assert hit['flags']==[] and c.fake_imap.flagsets['INBOX'][1]==set()
+    asked=[f for call in c.fake_imap.calls if call[0]=='fetch' for f in call[2] if 'BODY' in f]
+    assert asked==['BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE)]']  # PEEK only, never the body
+
+
+async def test_search_headers_are_decoded_bounded_and_one_line(make_connector):
+    from email.message import EmailMessage
+    c=make_connector()
+    msg=EmailMessage()
+    msg['From']='"Zoë Example" <zoe@example.invalid>'
+    msg['Subject']='Réunion '+'x'*900
+    msg['Date']='Mon, 05 Jan 2026 09:30:00 -0600'
+    msg.set_content('needle')
+    c.fake_imap.boxes['INBOX'][2]=msg.as_bytes();c.fake_imap.flagsets['INBOX'][2]=set()
+    hit=(await c.execute('search_messages',{'folder':'INBOX','limit':1}))['result']['messages'][0]
+    headers=hit['untrusted_headers']
+    assert headers['from']=='Zoë Example <zoe@example.invalid>'
+    assert headers['subject'].startswith('Réunion xxx') and len(headers['subject'])==512
+    assert headers['truncated']==['subject'] and headers['date']=='Mon, 05 Jan 2026 09:30:00 -0600'
+    assert not any(ch in value for value in (headers['from'],headers['subject'],headers['date']) for ch in '\r\n')
+
+
+async def test_search_survives_a_server_that_answers_differently(make_connector):
+    c=make_connector()
+    c.fake_imap.header_block_key=b'BODY[HEADER.FIELDS ("FROM" "SUBJECT" "DATE")]'  # quoted names, as some servers send
+    hit=(await c.execute('search_messages',{'folder':'INBOX'}))['result']['messages'][0]
+    assert hit['untrusted_headers']['subject']=='Synthetic literal needle'
+    c.fake_imap.omit_header_block=True  # no header block at all: nulls, not a failed search
+    r=await c.execute('search_messages',{'folder':'INBOX'})
+    assert r['ok'] and r['result']['messages'][0]['untrusted_headers']=={'from':None,'subject':None,'date':None}
+
