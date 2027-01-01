@@ -31,12 +31,12 @@ network source offer requires the separate checks in docs/source-access.md.
 | anyio | 4.15.1 | runtime | MIT | unchanged |
 | attrs | 26.1.0 | runtime | MIT | unchanged |
 | caldav | 3.3.1 | runtime | GPL-3.0-or-later OR Apache-2.0 | Apache-2.0 |
-| certifi | 2026.7.22 | runtime | MPL-2.0 | unchanged |
+| certifi | 2026.11.20 | runtime | MPL-2.0 | unchanged |
 | cffi | 2.1.1 | runtime | MIT-0 | unchanged |
 | charset-normalizer | 3.5.2 | runtime | MIT | unchanged |
 | click | 8.5.0 | runtime | BSD-3-Clause | unchanged |
 | cryptography | 50.0.2 | runtime | Apache-2.0 OR BSD-3-Clause | Apache-2.0 |
-| dnspython | 2.8.0 | runtime | ISC | unchanged |
+| dnspython | 2.9.2 | runtime | ISC | unchanged |
 | h11 | 0.16.0 | runtime | MIT | unchanged |
 | httpcore | 1.0.9 | runtime | BSD-3-Clause | unchanged |
 | httpx | 0.28.1 | runtime | BSD-3-Clause | unchanged |

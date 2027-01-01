@@ -210,33 +210,33 @@
   },
   {
     "name": "certifi",
-    "version": "2026.7.22",
+    "version": "2026.11.20",
     "scope": "runtime",
     "license": "MPL-2.0",
-    "wheel_url": "https://files.pythonhosted.org/packages/0b/a7/71ac2cff56fec219ed242bb11b8efb69fcc4bec75db06fb7bfe35de520e6/certifi-2026.7.22-py3-none-any.whl",
-    "wheel_sha256": "62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775",
+    "wheel_url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+    "wheel_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
     "license_files": [
       {
-        "path": "notices/certifi-2026.7.22/certifi-2026.7.22.dist-info/licenses/LICENSE",
+        "path": "notices/certifi-2026.11.20/certifi-2026.11.20.dist-info/licenses/LICENSE",
         "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
       }
     ],
-    "source": "https://pypi.org/project/certifi/2026.7.22/#files",
+    "source": "https://pypi.org/project/certifi/2026.11.20/#files",
     "upstream_license_expression": null,
     "upstream_requires": null,
     "artifacts": [
       {
-        "filename": "certifi-2026.7.22-py3-none-any.whl",
-        "url": "https://files.pythonhosted.org/packages/0b/a7/71ac2cff56fec219ed242bb11b8efb69fcc4bec75db06fb7bfe35de520e6/certifi-2026.7.22-py3-none-any.whl",
-        "sha256": "62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775",
-        "size": 136983,
+        "filename": "certifi-2026.11.20-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+        "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+        "size": 127913,
         "kind": "bdist_wheel"
       },
       {
-        "filename": "certifi-2026.7.22.tar.gz",
-        "url": "https://files.pythonhosted.org/packages/a3/c2/24167ea9858356b47a87a50d39908bfdb72ceeefe0041586e704e5376b3a/certifi-2026.7.22.tar.gz",
-        "sha256": "741e2c3b351ddf169a738da9f2c048608ff7f2c5cc02f1ebc6b118bb090d5d55",
-        "size": 138112,
+        "filename": "certifi-2026.11.20.tar.gz",
+        "url": "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz",
+        "sha256": "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e",
+        "size": 128901,
         "kind": "sdist"
       }
     ],
@@ -402,55 +402,54 @@
   },
   {
     "name": "dnspython",
-    "version": "2.8.0",
+    "version": "2.9.2",
     "scope": "runtime",
     "license": "ISC",
-    "wheel_url": "https://files.pythonhosted.org/packages/ba/5a/18ad964b0086c6e62e2e7500f7edc89e3faa45033c71c1893d34eed2b2de/dnspython-2.8.0-py3-none-any.whl",
-    "wheel_sha256": "01d9bbc4a2d76bf0db7c1f729812ded6d912bd318d3b1cf81d30c0f845dbf3af",
+    "wheel_url": "https://files.pythonhosted.org/packages/1e/0c/5346358b3a20275d256978c35203ddc2c8617f78c1b23795b79ba22ced6d/dnspython-2.9.2-py3-none-any.whl",
+    "wheel_sha256": "af15f7d385a6ae2fb35a796fde2138004c8c42c7389090e2addc83e3b3340fd8",
     "license_files": [
       {
-        "path": "notices/dnspython-2.8.0/dnspython-2.8.0.dist-info/licenses/LICENSE",
+        "path": "notices/dnspython-2.9.2/dnspython-2.9.2.dist-info/licenses/LICENSE",
         "sha256": "c3ea3ff5654b329c19d3bc5f7481af623c3dded4a6145585499f843ad3d741cd"
       }
     ],
-    "source": "https://pypi.org/project/dnspython/2.8.0/#files",
-    "upstream_license_expression": null,
+    "source": "https://pypi.org/project/dnspython/2.9.2/#files",
+    "upstream_license_expression": "ISC",
     "upstream_requires": [
-      "black>=25.1.0; extra == \"dev\"",
-      "coverage>=7.0; extra == \"dev\"",
-      "flake8>=7; extra == \"dev\"",
-      "hypercorn>=0.17.0; extra == \"dev\"",
-      "mypy>=1.17; extra == \"dev\"",
-      "pylint>=3; extra == \"dev\"",
-      "pytest-cov>=6.2.0; extra == \"dev\"",
-      "pytest>=8.4; extra == \"dev\"",
-      "quart-trio>=0.12.0; extra == \"dev\"",
-      "sphinx-rtd-theme>=3.0.0; extra == \"dev\"",
-      "sphinx>=8.2.0; extra == \"dev\"",
-      "twine>=6.1.0; extra == \"dev\"",
-      "wheel>=0.45.0; extra == \"dev\"",
-      "cryptography>=45; extra == \"dnssec\"",
-      "h2>=4.2.0; extra == \"doh\"",
-      "httpcore>=1.0.0; extra == \"doh\"",
-      "httpx>=0.28.0; extra == \"doh\"",
-      "aioquic>=1.2.0; extra == \"doq\"",
-      "idna>=3.10; extra == \"idna\"",
-      "trio>=0.30; extra == \"trio\"",
-      "wmi>=1.5.1; platform_system == \"Windows\" and extra == \"wmi\""
+      "black>=26.5 ; extra == 'dev'",
+      "coverage>=7.15 ; extra == 'dev'",
+      "hypercorn>=0.18.0 ; extra == 'dev'",
+      "pyright>=1.1.411 ; extra == 'dev'",
+      "pytest>=9.1 ; extra == 'dev'",
+      "pytest-cov>=7.1 ; extra == 'dev'",
+      "quart-trio>=0.12.0 ; extra == 'dev'",
+      "ruff>=0.16.0 ; extra == 'dev'",
+      "sphinx>=9.1.0 ; python_full_version >= '3.12' and extra == 'dev'",
+      "sphinx-rtd-theme>=3.1.0 ; python_full_version >= '3.12' and extra == 'dev'",
+      "trustme>=1.2.1 ; extra == 'dev'",
+      "ty>=0.0.85 ; extra == 'dev'",
+      "cryptography>=50 ; extra == 'dnssec'",
+      "httpcore2>=2.13 ; extra == 'doh'",
+      "httpx2>=2.13 ; extra == 'doh'",
+      "h2>=4.4 ; extra == 'doh'",
+      "aioquic>=1.3.0 ; extra == 'doq'",
+      "idna>=3.20 ; extra == 'idna'",
+      "trio>=0.34 ; extra == 'trio'",
+      "wmi>=1.5.1 ; sys_platform == 'win32' and extra == 'wmi'"
     ],
     "artifacts": [
       {
-        "filename": "dnspython-2.8.0-py3-none-any.whl",
-        "url": "https://files.pythonhosted.org/packages/ba/5a/18ad964b0086c6e62e2e7500f7edc89e3faa45033c71c1893d34eed2b2de/dnspython-2.8.0-py3-none-any.whl",
-        "sha256": "01d9bbc4a2d76bf0db7c1f729812ded6d912bd318d3b1cf81d30c0f845dbf3af",
-        "size": 331094,
+        "filename": "dnspython-2.9.2-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/1e/0c/5346358b3a20275d256978c35203ddc2c8617f78c1b23795b79ba22ced6d/dnspython-2.9.2-py3-none-any.whl",
+        "sha256": "af15f7d385a6ae2fb35a796fde2138004c8c42c7389090e2addc83e3b3340fd8",
+        "size": 360455,
         "kind": "bdist_wheel"
       },
       {
-        "filename": "dnspython-2.8.0.tar.gz",
-        "url": "https://files.pythonhosted.org/packages/8c/8b/57666417c0f90f08bcafa776861060426765fdb422eb10212086fb811d26/dnspython-2.8.0.tar.gz",
-        "sha256": "181d3c6996452cb1189c4046c61599b84a5a86e099562ffde77d26984ff26d0f",
-        "size": 368251,
+        "filename": "dnspython-2.9.2.tar.gz",
+        "url": "https://files.pythonhosted.org/packages/76/49/900383b471c645a3c397f47b3211d1fcecb3a540c98f683494cdf86b33de/dnspython-2.9.2.tar.gz",
+        "sha256": "8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9",
+        "size": 455484,
         "kind": "sdist"
       }
     ],

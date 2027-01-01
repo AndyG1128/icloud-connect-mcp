@@ -107,19 +107,19 @@
     },
     {
       "name": "certifi",
-      "version": "2026.7.22",
+      "version": "2026.11.20",
       "scope": "runtime",
       "exact_declared_license": "MPL-2.0",
       "sdist": {
-        "filename": "certifi-2026.7.22.tar.gz",
-        "url": "https://files.pythonhosted.org/packages/a3/c2/24167ea9858356b47a87a50d39908bfdb72ceeefe0041586e704e5376b3a/certifi-2026.7.22.tar.gz",
-        "sha256": "741e2c3b351ddf169a738da9f2c048608ff7f2c5cc02f1ebc6b118bb090d5d55",
-        "size": 138112,
+        "filename": "certifi-2026.11.20.tar.gz",
+        "url": "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz",
+        "sha256": "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e",
+        "size": 128901,
         "kind": "sdist"
       },
       "notice_files": [
         {
-          "path": "notices/certifi-2026.7.22/certifi-2026.7.22.dist-info/licenses/LICENSE",
+          "path": "notices/certifi-2026.11.20/certifi-2026.11.20.dist-info/licenses/LICENSE",
           "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
         }
       ],
@@ -223,19 +223,19 @@
     },
     {
       "name": "dnspython",
-      "version": "2.8.0",
+      "version": "2.9.2",
       "scope": "runtime",
       "exact_declared_license": "ISC",
       "sdist": {
-        "filename": "dnspython-2.8.0.tar.gz",
-        "url": "https://files.pythonhosted.org/packages/8c/8b/57666417c0f90f08bcafa776861060426765fdb422eb10212086fb811d26/dnspython-2.8.0.tar.gz",
-        "sha256": "181d3c6996452cb1189c4046c61599b84a5a86e099562ffde77d26984ff26d0f",
-        "size": 368251,
+        "filename": "dnspython-2.9.2.tar.gz",
+        "url": "https://files.pythonhosted.org/packages/76/49/900383b471c645a3c397f47b3211d1fcecb3a540c98f683494cdf86b33de/dnspython-2.9.2.tar.gz",
+        "sha256": "8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9",
+        "size": 455484,
         "kind": "sdist"
       },
       "notice_files": [
         {
-          "path": "notices/dnspython-2.8.0/dnspython-2.8.0.dist-info/licenses/LICENSE",
+          "path": "notices/dnspython-2.9.2/dnspython-2.9.2.dist-info/licenses/LICENSE",
           "sha256": "c3ea3ff5654b329c19d3bc5f7481af623c3dded4a6145585499f843ad3d741cd"
         }
       ],
